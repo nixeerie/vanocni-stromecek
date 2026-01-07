@@ -1,0 +1,46 @@
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: #0b1020; color: #fff; min-height: 100vh; }
+.site-header { text-align: center; padding: 2rem 1rem 1rem; }
+.site-header h1 { font-size: 2.4rem; letter-spacing: .02em; }
+.lead { color: #d7e6ff; margin-top: .5rem; }
+.container { max-width: 900px; margin: 1.5rem auto; padding: 1rem; }
+.tree-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+.tree { width: 70%; max-width: 480px; border-radius: 8px; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+.tree { position: relative; z-index: 1; }
+.overlay { position: absolute; pointer-events: none; z-index: 50; left: 0; right: 0; top: 0; display: block; }
+.overlay img { max-width: 480px; width: 70%; display: block; position: absolute; left: 50%; transform: translateX(-50%); }
+.overlay .chain { z-index: 10; top: 8%; }
+.overlay .ornaments { z-index: 20; top: 6%; width: 60%; }
+.overlay .candles { z-index: 30; top: 0%; }
+.controls { text-align: center; margin-top: 1rem; }
+button { background: linear-gradient(180deg,#2b6b3a,#1f4f2a); color: #fff; border: none; padding: .6rem 1rem; border-radius: 6px; margin: .2rem; cursor: pointer; }
+button:hover { transform: translateY(-1px); }
+.site-footer { text-align: center; margin: 2rem 0 1rem; color: #9aa6b2; }
+
+/* Simulate lights: when .lit is present we make colors more saturated and add glow */
+.tree-wrap.lit .overlay img { filter: drop-shadow(0 0 18px rgba(255,215,80,.6)); mix-blend-mode: screen; }
+
+@media (max-width: 600px) {
+	.tree { width: 92%; }
+	.overlay img { width: 92%; }
+}
+
+/* Switch slider styles */
+.sliders { display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.switch { display: flex; align-items: center; gap: .5rem; color: #fff; }
+.switch input { display: none; }
+.switch { cursor: pointer; }
+.switch span { user-select: none; }
+.switch .slider { width: 46px; height: 26px; background: #444; border-radius: 16px; position: relative; display: inline-block; transition: background .2s; }
+.switch .slider::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .18s; }
+.switch input:checked + .slider,
+.switch.checked .slider { background: linear-gradient(90deg,#ffd36b,#ff8a4b); }
+.switch input:checked + .slider::after,
+.switch.checked .slider::after { transform: translateX(20px); }
+
+.control-actions { text-align: center; margin-top: .6rem; }
+
+/* Hide overlay parts by default and let JS show them */
+.overlay .chain, .overlay .ornaments, .overlay .candles { display: none; }
+

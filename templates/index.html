@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vánoční stromeček</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Vánoční stromeček</h1>
+      <p class="lead">Přidejte ozdoby, rozsvítíme sváteční stromek.</p>
+    </header>
+
+    <main class="container">
+      <section class="tree-wrap">
+        <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
+        <div class="overlay">
+          <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
+          <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
+          <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="sliders">
+          <label class="switch">
+            <span>Řetěz</span>
+            <input type="checkbox" id="toggleChain" checked>
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch">
+            <span>Koule</span>
+            <input type="checkbox" id="toggleBalls" checked>
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch">
+            <span>Svíčky</span>
+            <input type="checkbox" id="toggleCandles" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-actions">
+          <button id="decorateBtn">Ozdobit stromeček</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© Vánoce — pěkný projekt</small>
+    </footer>
+
+    <script>
+      // Frontend: apply checkbox toggles only when the big decorate button is clicked
+      document.addEventListener('DOMContentLoaded', function () {
+        const decorateBtn = document.getElementById('decorateBtn');
+        const treeWrap = document.querySelector('.tree-wrap');
+
+        const chainEl = document.querySelector('.chain');
+        const ballsEl = document.querySelector('.ornaments');
+        const candlesEl = document.querySelector('.candles');
+
+        const toggles = [
+          { id: 'toggleChain', el: chainEl },
+          { id: 'toggleBalls', el: ballsEl },
+          { id: 'toggleCandles', el: candlesEl }
+        ];
+
+        // Update visual state of the switch (fallback for cases where CSS sibling selector doesn't apply)
+        function updateSwitchVisuals() {
+          document.querySelectorAll('.switch').forEach(sw => {
+            const checkbox = sw.querySelector('input[type="checkbox"]');
+            if (checkbox && checkbox.checked) sw.classList.add('checked'); else sw.classList.remove('checked');
+          });
+        }
+
+        // Initialize visuals and decoration visibility from current checkbox values
+        function applyDecorations() {
+          toggles.forEach(t => {
+            const cb = document.getElementById(t.id);
+            if (!cb) return;
+            t.el.style.display = cb.checked ? 'block' : 'none';
+          });
+          updateSwitchVisuals();
+        }
+
+        // Make label clicks also toggle visuals immediately (so sliders look responsive)
+        document.querySelectorAll('.switch').forEach(sw => {
+          sw.addEventListener('click', (e) => {
+            // toggle the checkbox inside label (label normally does this, but ensure state change before visuals)
+            const cb = sw.querySelector('input[type="checkbox"]');
+            if (cb) {
+              // Let the native toggle happen; use setTimeout to read the updated checked state
+              setTimeout(updateSwitchVisuals, 0);
+            }
+          });
+        });
+
+        // Apply decorations when the big button is clicked
+        decorateBtn.addEventListener('click', () => {
+          applyDecorations();
+        });
+
+        // Initial apply on load so initial checked states take effect
+        applyDecorations();
+      });
+    </script>
+  </body>
+</html>
