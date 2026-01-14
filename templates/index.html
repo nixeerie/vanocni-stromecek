@@ -1,3 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Vánoční stromeček{% endblock %}
+
+{% block content %}
+  {# Add .lit when any decoration is active so CSS can apply glow; add .show to overlay when any decoration present #}
+  <section class="tree-wrap {% if show_chain or show_balls or show_candles %}lit{% endif %}">
+    <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
+    <div class="overlay {% if show_chain or show_balls or show_candles %}show{% endif %}">
+      {# Decoration images are included only when their GET parameter is present #}
+      {% if show_chain %}
+        <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
+      {% endif %}
+
+      {% if show_balls %}
+        <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
+      {% endif %}
+
+      {% if show_candles %}
+        <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="controls">
+    <form method="get" action="{{ url_for('index') }}" class="decorate-form">
+      <fieldset class="sliders">
+        <label class="switch">
+          <span>Řetěz</span>
+          <input type="checkbox" name="chain" value="1" {% if show_chain %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Koule</span>
+          <input type="checkbox" name="balls" value="1" {% if show_balls %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Svíčky</span>
+          <input type="checkbox" name="candles" value="1" {% if show_candles %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+      </fieldset>
+
+      <div class="control-actions">
+        <button type="submit">Ozdobit stromeček</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+<!-- placeholder to force overwrite -->
+{% extends 'base.html' %}
+
+{% block title %}Vánoční stromeček{% endblock %}
+
+{% block content %}
+  <p>Template placeholder</p>
+{% endblock %}
+{% extends 'base.html' %}
+
+{% block title %}Vánoční stromeček{% endblock %}
+
+{% block content %}
+  <section class="tree-wrap">
+    <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
+    <div class="overlay">
+      {# Decoration images are included only when their GET parameter is present #}
+      {% if show_chain %}
+        <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
+      {% endif %}
+
+      {% if show_balls %}
+        <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
+      {% endif %}
+
+      {% if show_candles %}
+        <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="controls">
+    <form method="get" action="{{ url_for('index') }}" class="decorate-form">
+      <fieldset class="sliders">
+        <label class="switch">
+          <span>Řetěz</span>
+          <input type="checkbox" name="chain" value="1" {% if show_chain %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Koule</span>
+          <input type="checkbox" name="balls" value="1" {% if show_balls %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Svíčky</span>
+          <input type="checkbox" name="candles" value="1" {% if show_candles %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+      </fieldset>
+
+      <div class="control-actions">
+        <button type="submit">Ozdobit stromeček</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+{% extends 'base.html' %}
+
+{% block title %}Vánoční stromeček{% endblock %}
+
+{% block content %}
+  <section class="tree-wrap">
+    <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
+    <div class="overlay">
+      {# Decoration images are included only when their GET parameter is present #}
+      {% if show_chain %}
+        <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
+      {% endif %}
+
+      {% if show_balls %}
+        <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
+      {% endif %}
+
+      {% if show_candles %}
+        <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="controls">
+    <form method="get" action="{{ url_for('index') }}" class="decorate-form">
+      <fieldset class="sliders">
+        <label class="switch">
+          <span>Řetěz</span>
+          <input type="checkbox" name="chain" value="1" {% if show_chain %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Koule</span>
+          <input type="checkbox" name="balls" value="1" {% if show_balls %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+
+        <label class="switch">
+          <span>Svíčky</span>
+          <input type="checkbox" name="candles" value="1" {% if show_candles %}checked{% endif %}>
+          <span class="slider"></span>
+        </label>
+      </fieldset>
+
+      <div class="control-actions">
+        <button type="submit">Ozdobit stromeček</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
 <!doctype html>
 <html lang="cs">
   <head>
@@ -9,104 +172,54 @@
   <body>
     <header class="site-header">
       <h1>Vánoční stromeček</h1>
-      <p class="lead">Přidejte ozdoby, rozsvítíme sváteční stromek.</p>
-    </header>
+      {% extends 'base.html' %}
 
-    <main class="container">
-      <section class="tree-wrap">
-        <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
-        <div class="overlay">
-          <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
-          <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
-          <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
-        </div>
-      </section>
+      {% block title %}Vánoční stromeček{% endblock %}
 
-      <section class="controls">
-        <div class="sliders">
-          <label class="switch">
-            <span>Řetěz</span>
-            <input type="checkbox" id="toggleChain" checked>
-            <span class="slider"></span>
-          </label>
+      {% block content %}
+        <section class="tree-wrap">
+          <img src="{{ url_for('static', filename='images/tree.jpg') }}" alt="Stromeček" class="tree">
+          <div class="overlay">
+            {# Decoration images are included only when their GET parameter is present #}
+            {% if show_chain %}
+              <img src="{{ url_for('static', filename='images/chain.png') }}" alt="Řetěz" class="chain">
+            {% endif %}
 
-          <label class="switch">
-            <span>Koule</span>
-            <input type="checkbox" id="toggleBalls" checked>
-            <span class="slider"></span>
-          </label>
+            {% if show_balls %}
+              <img src="{{ url_for('static', filename='images/balls.png') }}" alt="Ozdoby" class="ornaments">
+            {% endif %}
 
-          <label class="switch">
-            <span>Svíčky</span>
-            <input type="checkbox" id="toggleCandles" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
+            {% if show_candles %}
+              <img src="{{ url_for('static', filename='images/candles.png') }}" alt="Svíčky" class="candles">
+            {% endif %}
+          </div>
+        </section>
 
-        <div class="control-actions">
-          <button id="decorateBtn">Ozdobit stromeček</button>
-        </div>
-      </section>
-    </main>
+        <section class="controls">
+          <form method="get" action="{{ url_for('index') }}" class="decorate-form">
+            <fieldset class="sliders">
+              <label class="switch">
+                <span>Řetěz</span>
+                <input type="checkbox" name="chain" value="1" {% if show_chain %}checked{% endif %}>
+                <span class="slider"></span>
+              </label>
 
-    <footer class="site-footer">
-      <small>© Vánoce — pěkný projekt</small>
-    </footer>
+              <label class="switch">
+                <span>Koule</span>
+                <input type="checkbox" name="balls" value="1" {% if show_balls %}checked{% endif %}>
+                <span class="slider"></span>
+              </label>
 
-    <script>
-      // Frontend: apply checkbox toggles only when the big decorate button is clicked
-      document.addEventListener('DOMContentLoaded', function () {
-        const decorateBtn = document.getElementById('decorateBtn');
-        const treeWrap = document.querySelector('.tree-wrap');
+              <label class="switch">
+                <span>Svíčky</span>
+                <input type="checkbox" name="candles" value="1" {% if show_candles %}checked{% endif %}>
+                <span class="slider"></span>
+              </label>
+            </fieldset>
 
-        const chainEl = document.querySelector('.chain');
-        const ballsEl = document.querySelector('.ornaments');
-        const candlesEl = document.querySelector('.candles');
-
-        const toggles = [
-          { id: 'toggleChain', el: chainEl },
-          { id: 'toggleBalls', el: ballsEl },
-          { id: 'toggleCandles', el: candlesEl }
-        ];
-
-        // Update visual state of the switch (fallback for cases where CSS sibling selector doesn't apply)
-        function updateSwitchVisuals() {
-          document.querySelectorAll('.switch').forEach(sw => {
-            const checkbox = sw.querySelector('input[type="checkbox"]');
-            if (checkbox && checkbox.checked) sw.classList.add('checked'); else sw.classList.remove('checked');
-          });
-        }
-
-        // Initialize visuals and decoration visibility from current checkbox values
-        function applyDecorations() {
-          toggles.forEach(t => {
-            const cb = document.getElementById(t.id);
-            if (!cb) return;
-            t.el.style.display = cb.checked ? 'block' : 'none';
-          });
-          updateSwitchVisuals();
-        }
-
-        // Make label clicks also toggle visuals immediately (so sliders look responsive)
-        document.querySelectorAll('.switch').forEach(sw => {
-          sw.addEventListener('click', (e) => {
-            // toggle the checkbox inside label (label normally does this, but ensure state change before visuals)
-            const cb = sw.querySelector('input[type="checkbox"]');
-            if (cb) {
-              // Let the native toggle happen; use setTimeout to read the updated checked state
-              setTimeout(updateSwitchVisuals, 0);
-            }
-          });
-        });
-
-        // Apply decorations when the big button is clicked
-        decorateBtn.addEventListener('click', () => {
-          applyDecorations();
-        });
-
-        // Initial apply on load so initial checked states take effect
-        applyDecorations();
-      });
-    </script>
-  </body>
-</html>
+            <div class="control-actions">
+              <button type="submit">Ozdobit stromeček</button>
+            </div>
+          </form>
+        </section>
+      {% endblock %}

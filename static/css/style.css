@@ -41,6 +41,7 @@ button:hover { transform: translateY(-1px); }
 
 .control-actions { text-align: center; margin-top: .6rem; }
 
-/* Hide overlay parts by default and let JS show them */
-.overlay .chain, .overlay .ornaments, .overlay .candles { display: none; }
+/* Hide overlay parts by default, but only when overlay doesn't have the `show` class.
+	Server-side rendering will add `.show` when decorations should be visible (GET params). */
+.overlay:not(.show) .chain, .overlay:not(.show) .ornaments, .overlay:not(.show) .candles { display: none; }
 
